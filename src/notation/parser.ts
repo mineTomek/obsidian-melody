@@ -15,6 +15,7 @@ export type ParseResult = {
 
 const EVENT_PATTERN = /^(\d+)(\.*)-([A-G](?:#|b)?-?\d+|R)$/
 const PITCH_PATTERN = /^([A-G])(#|b)?(-?\d+)$/
+const METADATA_PATTERN = /^([^:]+):\s*(.+)$/
 
 const METADATA_DELIMITER = "---"
 
@@ -22,6 +23,76 @@ const EMPTY_DIAGNOSTIC: Diagnostic = {
     severity: "warning",
     message: "Empty melody block",
     line: 1
+}
+
+function parseMetadata(lines: { text: string; line: number }[]) {
+    let title: Melody["title"]
+    let meter: Melody["meter"]
+    let tempo: Melody["tempo"]
+
+    let diagnostics: Diagnostic[] = []
+
+    for (const line of lines) {
+        let propertyMatch = line.text.match(METADATA_PATTERN)
+
+        if (!propertyMatch) {
+            diagnostics.push({
+                severity: "warning",
+                message: `Invalid property definition: ${line.text}`,
+                line: line.line
+            })
+
+            continue
+        }
+
+        switch (propertyMatch[1]) {
+            case "title":
+                title = propertyMatch[2]?.trim()
+                break
+            case "meter":
+                let meterMatch = propertyMatch[2]!.match(/^(\d+)\/(\d+)$/)
+
+                if (meterMatch) {
+                    meter = {
+                        numerator: Number(meterMatch[1]),
+                        denominator: Number(meterMatch[2])
+                    }
+                } else {
+                    diagnostics.push({
+                        severity: "error",
+                        message: `Invalid meter definition: ${propertyMatch[2]}`,
+                        line: line.line
+                    })
+                }
+
+                break
+            case "tempo":
+                const proposedTempo = parseInt(propertyMatch[2]!)
+                if (Number.isSafeInteger(proposedTempo) && proposedTempo >= 1) {
+                    tempo = proposedTempo
+                } else {
+                    diagnostics.push({
+                        severity: "error",
+                        message: `Invalid tempo definition: ${propertyMatch[2]}`,
+                        line: line.line
+                    })
+                }
+                break
+            default:
+                diagnostics.push({
+                    severity: "warning",
+                    message: `Unknown metadata key "${propertyMatch[1]}" with value "${propertyMatch[2]}"`,
+                    line: line.line
+                })
+        }
+    }
+
+    return {
+        title,
+        meter,
+        tempo,
+        diagnostics
+    }
 }
 
 function parseAccidental(accidental: string | undefined): Pitch["accidental"] {
@@ -95,38 +166,17 @@ export function parseMelody(source: string): ParseResult {
     const metadataLines = metadataDelimiterIndex === -1 ? [] : sourceLines.slice(0, metadataDelimiterIndex)
 
     if (metadataDelimiterIndex !== -1) {
-        for (const line of metadataLines) {
-            let titleMatch = line.text.match(/^title:\s*(.+)$/)
-            if (titleMatch) {
-                title = titleMatch[1]?.trim()
-                continue
-            }
+        const metadata = parseMetadata(metadataLines)
 
-            let meterMatch = line.text.match(/^meter:\s*(\d+)\/(\d+)$/)
-            if (meterMatch) {
-                meter = {
-                    numerator: Number(meterMatch[1]),
-                    denominator: Number(meterMatch[2])
-                }
-                continue
-            }
+        let { title: parsedTitle, meter: parsedMeter, tempo: parsedTempo, diagnostics: metadataDiagnostics } = metadata
 
-            let tempoMatch = line.text.match(/^tempo:\s*(\d+)$/)
-            if (tempoMatch) {
-                tempo = Number(tempoMatch[1])
-                continue
-            }
-
-            let anyMatch = line.text.match(/^(.+):\s+(.+)$/)
-
-            if (anyMatch) {
-                diagnostics.push({
-                    severity: "warning",
-                    message: `Unknown metadata key "${anyMatch[1]}" with value "${anyMatch[2]}"`,
-                    line: line.line
-                })
-            }
+        if (metadataDiagnostics.length > 0) {
+            diagnostics.push(...metadataDiagnostics)
         }
+
+        title = parsedTitle
+        meter = parsedMeter
+        tempo = parsedTempo
     }
 
     const measures: Melody["measures"] = []
