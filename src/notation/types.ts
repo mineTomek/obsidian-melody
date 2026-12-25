@@ -19,6 +19,7 @@ export type Meter = {
 export type Measure = {
   events: MelodyEvent[]
   breakAfter: boolean
+  line: number
   // meter: Meter; // ? Maybe
 }
 

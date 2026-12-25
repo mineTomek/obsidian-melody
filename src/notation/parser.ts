@@ -1,5 +1,6 @@
 import { Duration } from "./duration"
 import type { Melody, MelodyEvent, Pitch } from "./types"
+import { validateMelody } from "./validator"
 
 export type Diagnostic = {
   severity: "error" | "warning"
@@ -242,6 +243,7 @@ export function parseMelody(source: string): ParseResult {
     measures.push({
       events,
       breakAfter,
+      line: bodyLine.line,
     })
   }
 
@@ -249,13 +251,15 @@ export function parseMelody(source: string): ParseResult {
     diagnostics.push(EMPTY_DIAGNOSTIC)
   }
 
+  const melody: Melody = {
+    title,
+    meter,
+    tempo,
+    measures,
+  }
+
   return {
-    melody: {
-      title,
-      meter,
-      tempo,
-      measures,
-    },
+    melody,
     diagnostics,
   }
 }
