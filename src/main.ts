@@ -17,6 +17,7 @@ export default class MelodyPlugin extends Plugin {
       const result = parser.parseMelody(source)
       const melody = result.melody
 
+      // eslint-disable-next-line no-console -- Specifically useful for debugging here
       console.log(result)
 
       el.addClass("melody")
