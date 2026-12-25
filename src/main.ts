@@ -1,5 +1,6 @@
 import { Plugin } from "obsidian";
 import { DEFAULT_SETTINGS, MelodySettingsTab, type MelodyPluginSettings } from "./settings";
+import * as parser from "./notation/parser";
 
 export default class MelodyPlugin extends Plugin {
     declare settings: MelodyPluginSettings
@@ -10,11 +11,31 @@ export default class MelodyPlugin extends Plugin {
         this.registerMarkdownCodeBlockProcessor(
             "melody",
             (source, el, ctx) => {
-                el.createEl("h2", { text: "Source", cls: "melody" })
+                const result = parser.parseMelody(source)
+
+                el.createEl("h2", { text: result.melody.title ?? "Melody", cls: "melody", attr: { "style": "font-style: italic;"} })
+
+                el.createEl("h3", { text: "Source", cls: "melody" })
                 el.createEl("pre", {
                     text: source,
                     cls: "melody",
                 })
+
+                el.createEl("h3", { text: "Parsed Melody", cls: "melody" })
+                el.createEl("pre", {
+                    text: JSON.stringify(result.melody, null, 2),
+                    cls: "melody",
+                })
+
+                if (result.diagnostics.length > 0) {
+                    el.createEl("h3", { text: "Diagnostics", cls: "melody" })
+                    el.createEl("pre", {
+                        text: JSON.stringify(result.diagnostics, null, 2),
+                        cls: "melody",
+                    })
+                }
+
+                console.log(result)
             }
         )
 
