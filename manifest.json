@@ -1,9 +1,9 @@
 {
-    "id": "obsidian-melody",
-    "name": "Melody",
-    "version": "0.1.0",
-    "minAppVersion": "1.0.0",
-    "description": "Write and visualize melodies in Markdown.",
-    "author": "mineTomek",
-    "isDesktopOnly": false
+  "id": "obsidian-melody",
+  "name": "Melody",
+  "version": "0.1.0",
+  "minAppVersion": "1.0.0",
+  "description": "Write and visualize melodies in Markdown.",
+  "author": "mineTomek",
+  "isDesktopOnly": false
 }
