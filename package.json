@@ -1,0 +1,13 @@
+{
+  "name": "obsidian-melody",
+  "version": "0.1.0",
+  "description": "Write and visualize melodies in Markdown.",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "obsidian": "^1.16.0"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}

@@ -1,0 +1,4 @@
+pre.melody {
+    font-family: var(--font-monospace);
+    color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+}
