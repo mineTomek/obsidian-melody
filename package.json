@@ -4,7 +4,8 @@
   "description": "Write and visualize melodies in Markdown.",
   "type": "module",
   "scripts": {
-    "build": "bun scripts/build.ts"
+    "build": "bun scripts/build.ts",
+    "dev": "set -a; . ./.env.local; set +a; : \"${OBSIDIAN_VAULT:?OBSIDIAN_VAULT is not set}\"; : \"${PLUGIN_ID:?PLUGIN_ID is not set}\"; bun build src/main.ts styles.css manifest.json --outdir \"$OBSIDIAN_VAULT/.obsidian/plugins/$PLUGIN_ID\" --loader .json:copy --target browser --format cjs --external obsidian --external electron --entry-naming \"[name].[ext]\" --check --watch"
   },
   "devDependencies": {
     "@types/bun": "latest",
