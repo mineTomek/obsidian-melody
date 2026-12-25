@@ -15,42 +15,17 @@ export default class MelodyPlugin extends Plugin {
 
     this.registerMarkdownCodeBlockProcessor("melody", (source, el, _ctx) => {
       const result = parser.parseMelody(source)
-
-      el.createEl("h2", {
-        text: result.melody.title ?? "Melody",
-        cls: "melody",
-      })
-
-      el.createEl("h3", {
-        text: "Source",
-        cls: "melody",
-      })
-      el.createEl("pre", {
-        text: source,
-        cls: "melody",
-      })
-
-      el.createEl("h3", {
-        text: "Parsed Melody",
-        cls: "melody",
-      })
-      el.createEl("pre", {
-        text: JSON.stringify(result.melody, null, 2),
-        cls: "melody",
-      })
-
-      if (result.diagnostics.length > 0) {
-        el.createEl("h3", {
-          text: "Diagnostics",
-          cls: "melody",
-        })
-        el.createEl("pre", {
-          text: JSON.stringify(result.diagnostics, null, 2),
-          cls: "melody",
-        })
-      }
+      const melody = result.melody
 
       console.log(result)
+
+      el.addClass("melody")
+
+      if (melody.title) {
+        el.createEl("h2", { text: melody.title })
+      }
+
+      el.createEl("pre", { text: source })
     })
 
     this.addSettingTab(new MelodySettingsTab(this.app, this))

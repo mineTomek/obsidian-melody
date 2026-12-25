@@ -1,8 +1,8 @@
-pre.melody {
+.melody pre {
   font-family: var(--font-monospace);
   color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
 }
 
-h2.melody {
+.melody h2 {
   font-style: italic;
 }
