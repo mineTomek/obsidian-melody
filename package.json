@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "Write and visualize melodies in Markdown.",
   "type": "module",
+  "scripts": {
+    "build": "bun scripts/build.ts"
+  },
   "devDependencies": {
     "@types/bun": "latest",
     "obsidian": "^1.16.0"
