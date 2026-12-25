@@ -13,7 +13,7 @@ export default class MelodyPlugin extends Plugin {
             (source, el, _ctx) => {
                 const result = parser.parseMelody(source)
 
-                el.createEl("h2", { text: result.melody.title ?? "Melody", cls: "melody", attr: { "style": "font-style: italic;"} })
+                el.createEl("h2", { text: result.melody.title ?? "Melody", cls: "melody" })
 
                 el.createEl("h3", { text: "Source", cls: "melody" })
                 el.createEl("pre", {
