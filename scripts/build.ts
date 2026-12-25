@@ -1,3 +1,5 @@
+/* eslint-disable no-console */
+
 import { cp, mkdir } from "fs/promises"
 import { builtinModules } from "node:module"
 
