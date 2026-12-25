@@ -5,11 +5,11 @@ export class Duration {
             denominator <= 0 ||
             (denominator & (denominator - 1)) !== 0 // Checks if denominator is a power of 2
         ) {
-            throw new Error("Duration denominator must be a positive power of 2")
+            throw new Error(`Duration denominator must be a positive power of 2, got ${denominator}`)
         }
 
         if (!Number.isSafeInteger(dots) || dots < 0) {
-            throw new RangeError("Duration dots must be a non-negative integer")
+            throw new RangeError(`Duration dots must be a non-negative integer, got ${dots}`)
         }
     }
 
