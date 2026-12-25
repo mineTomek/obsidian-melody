@@ -1,3 +1,5 @@
+import type { Duration } from "./duration";
+
 export type Pitch = {
     note: "A" | "B" | "C" | "D" | "E" | "F" | "G"
     accidental: -1 | 0 | 1
@@ -5,7 +7,7 @@ export type Pitch = {
 }
 
 export type MelodyEvent = {
-    duration: number
+    duration: Duration
     pitch: Pitch | "rest"
 }
 
