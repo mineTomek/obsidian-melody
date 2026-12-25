@@ -45,7 +45,7 @@ async function deploy() {
   }
 
   console.log(
-    `${Bun.color("purple", "ansi")} Copying plugin to vault: ${vault?.split("/").pop()}`,
+    `${Bun.color("purple", "ansi")} Copying plugin to vault: ${vault.split("/").pop()}`,
   )
 
   const pluginDir = `${vault}/.obsidian/plugins/${manifest.id}`
