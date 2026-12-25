@@ -10,7 +10,7 @@ export default class MelodyPlugin extends Plugin {
 
         this.registerMarkdownCodeBlockProcessor(
             "melody",
-            (source, el, ctx) => {
+            (source, el, _ctx) => {
                 const result = parser.parseMelody(source)
 
                 el.createEl("h2", { text: result.melody.title ?? "Melody", cls: "melody", attr: { "style": "font-style: italic;"} })

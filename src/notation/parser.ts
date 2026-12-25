@@ -30,10 +30,10 @@ function parseMetadata(lines: { text: string; line: number }[]) {
     let meter: Melody["meter"]
     let tempo: Melody["tempo"]
 
-    let diagnostics: Diagnostic[] = []
+    const diagnostics: Diagnostic[] = []
 
     for (const line of lines) {
-        let propertyMatch = line.text.match(METADATA_PATTERN)
+        const propertyMatch = line.text.match(METADATA_PATTERN)
 
         if (!propertyMatch) {
             diagnostics.push({
@@ -49,8 +49,8 @@ function parseMetadata(lines: { text: string; line: number }[]) {
             case "title":
                 title = propertyMatch[2]?.trim()
                 break
-            case "meter":
-                let meterMatch = propertyMatch[2]!.match(/^(\d+)\/(\d+)$/)
+            case "meter": {
+                const meterMatch = propertyMatch[2]!.match(/^(\d+)\/(\d+)$/)
 
                 if (meterMatch) {
                     meter = {
@@ -66,7 +66,8 @@ function parseMetadata(lines: { text: string; line: number }[]) {
                 }
 
                 break
-            case "tempo":
+            }
+            case "tempo": {
                 const proposedTempo = parseInt(propertyMatch[2]!)
                 if (Number.isSafeInteger(proposedTempo) && proposedTempo >= 1) {
                     tempo = proposedTempo
@@ -78,6 +79,7 @@ function parseMetadata(lines: { text: string; line: number }[]) {
                     })
                 }
                 break
+            }
             default:
                 diagnostics.push({
                     severity: "warning",
@@ -168,7 +170,7 @@ export function parseMelody(source: string): ParseResult {
     if (metadataDelimiterIndex !== -1) {
         const metadata = parseMetadata(metadataLines)
 
-        let { title: parsedTitle, meter: parsedMeter, tempo: parsedTempo, diagnostics: metadataDiagnostics } = metadata
+        const { title: parsedTitle, meter: parsedMeter, tempo: parsedTempo, diagnostics: metadataDiagnostics } = metadata
 
         if (metadataDiagnostics.length > 0) {
             diagnostics.push(...metadataDiagnostics)
