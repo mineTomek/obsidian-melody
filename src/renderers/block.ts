@@ -1,4 +1,5 @@
 import type { ParseResult } from "../notation/parser";
+import renderDiagnostic from "./diagnostic";
 
 export default function renderBlock(result: ParseResult, source: string, el: HTMLElement) {
     const { melody } = result
@@ -13,4 +14,12 @@ export default function renderBlock(result: ParseResult, source: string, el: HTM
     }
 
     el.createEl("pre", { text: source })
+
+    el.createDiv({ cls: "diagnostics" }, (diagnostics: HTMLElement) => {
+        for (const diagnostic of result.diagnostics.toSorted(
+            (a, b) => a.line - b.line,
+        )) {
+            renderDiagnostic(diagnostic, diagnostics)
+        }
+    })
 }
