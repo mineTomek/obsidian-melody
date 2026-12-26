@@ -33,14 +33,14 @@ function parseMetadata(
     line: number
   }[],
 ) {
-  let title: Melody["title"]
-  let meter: Melody["meter"]
-  let tempo: Melody["tempo"]
+  let title: Melody["title"] = undefined
+  let meter: Melody["meter"] = undefined
+  let tempo: Melody["tempo"] = undefined
 
   const diagnostics: Diagnostic[] = []
 
   for (const line of lines) {
-    const propertyMatch = line.text.match(METADATA_PATTERN)
+    const propertyMatch = METADATA_PATTERN.exec(line.text)
 
     if (!propertyMatch) {
       diagnostics.push({
@@ -58,7 +58,7 @@ function parseMetadata(
         break
       }
       case "meter": {
-        const meterMatch = propertyMatch[2]!.match(/^(\d+)\/(\d+)$/)
+        const meterMatch = /^(\d+)\/(\d+)$/.exec(propertyMatch[2]!)
 
         if (meterMatch) {
           meter = {
@@ -181,10 +181,10 @@ export function parseMelody(
       text: text.trim(),
       line: index + 1,
     }))
-    .filter((l) => l.text)
+    .filter((line) => line.text)
 
   const metadataDelimiterIndex = sourceLines.findIndex(
-    (l) => l.text === METADATA_DELIMITER,
+    (line) => line.text === METADATA_DELIMITER,
   )
 
   const metadataLines =

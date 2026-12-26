@@ -40,7 +40,7 @@ export default class MelodyPlugin extends Plugin {
   async loadSettings() {
     this.settings = {
       ...DEFAULT_SETTINGS,
-      ...(await this.loadData()) as Partial<MelodyPluginSettings>,
+      ...((await this.loadData()) as Partial<MelodyPluginSettings>),
     }
   }
 
