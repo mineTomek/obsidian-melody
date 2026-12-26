@@ -149,6 +149,7 @@ function parseEvent(token: string): MelodyEvent {
   return {
     duration,
     pitch: {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- Regex guarantees safe type assertion
       note: note as Pitch["note"],
       accidental: parseAccidental(accidental),
       octave: Number(octave),

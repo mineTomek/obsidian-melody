@@ -40,6 +40,7 @@ export default class MelodyPlugin extends Plugin {
   async loadSettings() {
     this.settings = {
       ...DEFAULT_SETTINGS,
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
       ...((await this.loadData()) as Partial<MelodyPluginSettings>),
     }
   }
