@@ -53,9 +53,10 @@ function parseMetadata(
     }
 
     switch (propertyMatch[1]) {
-      case "title":
+      case "title": {
         title = propertyMatch[2]?.trim()
         break
+      }
       case "meter": {
         const meterMatch = propertyMatch[2]!.match(/^(\d+)\/(\d+)$/)
 
@@ -87,12 +88,13 @@ function parseMetadata(
         }
         break
       }
-      default:
+      default: {
         diagnostics.push({
           severity: "warning",
           message: `Unknown metadata key "${propertyMatch[1]}" with value "${propertyMatch[2]}"`,
           line: line.line,
         })
+      }
     }
   }
 
@@ -106,12 +108,15 @@ function parseMetadata(
 
 function parseAccidental(accidental: string | undefined): Pitch["accidental"] {
   switch (accidental) {
-    case "#":
+    case "#": {
       return 1
-    case "b":
+    }
+    case "b": {
       return -1
-    default:
+    }
+    default: {
       return 0
+    }
   }
 }
 
