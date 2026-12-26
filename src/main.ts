@@ -6,6 +6,7 @@ import {
   type MelodyPluginSettings,
   MelodySettingsTab,
 } from "./settings"
+import renderBlock from "./renderers/block"
 
 export default class MelodyPlugin extends Plugin {
   declare settings: MelodyPluginSettings
@@ -15,18 +16,7 @@ export default class MelodyPlugin extends Plugin {
 
     this.registerMarkdownCodeBlockProcessor("melody", (source, el, _ctx) => {
       const result = parser.parseMelody(source, this.settings)
-      const { melody } = result
-
-      // eslint-disable-next-line no-console -- Specifically useful for debugging here
-      console.log(result)
-
-      el.addClass("melody")
-
-      if (melody.title) {
-        el.createEl("h2", { text: melody.title })
-      }
-
-      el.createEl("pre", { text: source })
+      renderBlock(result, source, el)
     })
 
     this.addSettingTab(new MelodySettingsTab(this.app, this))
