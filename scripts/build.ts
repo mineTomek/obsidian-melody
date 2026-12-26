@@ -20,7 +20,7 @@ async function build() {
     external: ["obsidian", "electron", ...builtinModules],
     naming: "[name].[ext]",
     check: true,
-    footer: "// Generated on " + new Date().toISOString(),
+    footer: `// Generated on ${new Date().toISOString()}`,
   })
 
   if (!result.success) {
