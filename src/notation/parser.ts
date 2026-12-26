@@ -76,7 +76,7 @@ function parseMetadata(
         break
       }
       case "tempo": {
-        const proposedTempo = parseInt(propertyMatch[2]!)
+        const proposedTempo = Number.parseInt(propertyMatch[2]!)
         if (Number.isSafeInteger(proposedTempo) && proposedTempo >= 1) {
           tempo = proposedTempo
         } else {
