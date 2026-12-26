@@ -1,4 +1,4 @@
-import type { Duration } from "./duration"
+import type Duration from "./duration"
 
 export type Pitch = {
   note: "A" | "B" | "C" | "D" | "E" | "F" | "G"

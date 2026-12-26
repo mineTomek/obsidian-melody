@@ -1,5 +1,5 @@
 import type { MelodyPluginSettings } from "../settings"
-import { Duration } from "./duration"
+import Duration from "./duration"
 import type { Melody, MelodyEvent, Pitch } from "./types"
 import { validateMelody } from "./validator"
 

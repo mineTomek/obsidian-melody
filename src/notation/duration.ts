@@ -1,4 +1,4 @@
-export class Duration {
+export default class Duration {
   constructor(
     public readonly denominator: number,
     public readonly dots: number,
