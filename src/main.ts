@@ -38,11 +38,10 @@ export default class MelodyPlugin extends Plugin {
    * Sourced from the Obsidian sample plugin template.
    */
   async loadSettings() {
-    this.settings = Object.assign(
-      {},
-      DEFAULT_SETTINGS,
-      (await this.loadData()) as Partial<MelodyPluginSettings>,
-    )
+    this.settings = {
+      ...DEFAULT_SETTINGS,
+      ...(await this.loadData()) as Partial<MelodyPluginSettings>,
+    }
   }
 
   /**
