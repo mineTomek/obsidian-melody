@@ -6,6 +6,29 @@ sortPackageJson = true
 [lint]
 typeAware = true # also run the rules that need types
 
+[lint.categories]
+correctness = "warn"
+suspicious = "warn"
+perf = "warn"
+
 [lint.rules]
 "no-console" = "warn"
 "eqeqeq" = ["error", "smart"]
+"max-lines-per-function" = "warn"
+"prefer-object-spread" = "warn"
+"prefer-template" = "warn"
+"no-duplicate-imports" = "warn"
+"id-length" = "warn"
+
+"unicorn/no-empty-file" = "error"
+"unicorn/prefer-number-properties" = "warn"
+"unicorn/filename-case" = "error"
+"unicorn/import-style" = "warn"
+"unicorn/max-nested-calls" = "warn"
+"unicorn/no-null" = "warn"
+"unicorn/no-unnecessary-await" = "warn"
+"unicorn/switch-case-braces" = "warn"
+
+"@typescript-eslint/init-declarations" = "warn"
+"@typescript-eslint/no-inferrable-types" = "warn"
+"@typescript-eslint/prefer-regexp-exec" = "warn"
