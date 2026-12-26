@@ -124,7 +124,7 @@ function parseEvent(token: string): MelodyEvent {
   const match = EVENT_PATTERN.exec(token)
 
   if (!match) {
-    throw new SyntaxError(`Invalid event: ${token}`)
+    throw new SyntaxError(`Invalid event: ${token}.`)
   }
 
   const [, denominator, dots, pitchText] = match
@@ -141,7 +141,7 @@ function parseEvent(token: string): MelodyEvent {
   const pitchMatch = PITCH_PATTERN.exec(pitchText!)
 
   if (!pitchMatch) {
-    throw new SyntaxError(`Invalid pitch: ${pitchText}`)
+    throw new SyntaxError(`Invalid pitch: ${pitchText}.`)
   }
 
   const [, note, accidental, octave] = pitchMatch
