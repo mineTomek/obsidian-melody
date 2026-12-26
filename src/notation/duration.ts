@@ -24,7 +24,7 @@ export default class Duration {
     return (2 - 2 ** -this.dots) / this.denominator
   }
 
-  toBeats(beatDenominator: number = 4): number {
+  toBeats(beatDenominator = 4): number {
     return this.value * beatDenominator
   }
 
