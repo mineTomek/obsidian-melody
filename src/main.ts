@@ -14,7 +14,7 @@ export default class MelodyPlugin extends Plugin {
     await this.loadSettings()
 
     this.registerMarkdownCodeBlockProcessor("melody", (source, el, _ctx) => {
-      const result = parser.parseMelody(source)
+      const result = parser.parseMelody(source, this.settings)
       const melody = result.melody
 
       // eslint-disable-next-line no-console -- Specifically useful for debugging here

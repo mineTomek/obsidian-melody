@@ -1,3 +1,4 @@
+import type { MelodyPluginSettings } from "../settings"
 import { Duration } from "./duration"
 import type { Melody, MelodyEvent, Pitch } from "./types"
 import { validateMelody } from "./validator"
@@ -150,7 +151,10 @@ function parseEvent(token: string): MelodyEvent {
   }
 }
 
-export function parseMelody(source: string): ParseResult {
+export function parseMelody(
+  source: string,
+  settings: MelodyPluginSettings,
+): ParseResult {
   if (!source.trim()) {
     return {
       melody: {
@@ -256,6 +260,10 @@ export function parseMelody(source: string): ParseResult {
     meter,
     tempo,
     measures,
+  }
+
+  if (settings.measureWarnings) {
+    diagnostics.push(...validateMelody(melody))
   }
 
   return {
