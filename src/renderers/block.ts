@@ -9,9 +9,22 @@ export default function renderBlock(result: ParseResult, source: string, el: HTM
 
     el.addClass("melody")
 
-    if (melody.title) {
-        el.createEl("h2", { text: melody.title })
-    }
+    el.createDiv({ cls: "header" }, (header: HTMLElement) => {
+        header.createEl("span", { cls: "title", text: melody.title })
+
+        header.createDiv({ cls: "metadata" }, (metadata: HTMLElement) => {
+            if (melody.tempo) {
+                metadata.createSpan({ cls: "tempo", text: `♩ = ${melody.tempo}` })
+            }
+
+            if (melody.meter) {
+                metadata.createEl("span", {
+                    cls: "meter",
+                    text: `${melody.meter.numerator}/${melody.meter.denominator}`,
+                })
+            }
+        })
+    })
 
     el.createEl("pre", { text: source })
 
