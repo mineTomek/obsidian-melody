@@ -221,7 +221,7 @@ export function parseMelody(source: string): ParseResult {
     // Skip full line comments
     if (!content) continue
 
-    const breakAfter = /\\$/.test(content)
+    const breakAfter = content.endsWith("\\")
 
     const events: MelodyEvent[] = []
 
