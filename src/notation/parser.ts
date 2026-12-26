@@ -1,14 +1,8 @@
 import type { MelodyPluginSettings } from "../settings"
+import { type Diagnostic, EMPTY_DIAGNOSTIC } from "./diagnostics"
 import Duration from "./duration"
 import type { Melody, MelodyEvent, Pitch } from "./types"
 import { validateMelody } from "./validator"
-
-export type Diagnostic = {
-  severity: "error" | "warning"
-  message: string
-  line: number
-  column?: number
-}
 
 export type ParseResult = {
   melody: Melody
@@ -20,12 +14,6 @@ const PITCH_PATTERN = /^([A-G])(#|b)?(-?\d+)$/
 const METADATA_PATTERN = /^([^:]+):\s*(.+)$/
 
 const METADATA_DELIMITER = "---"
-
-const EMPTY_DIAGNOSTIC: Diagnostic = {
-  severity: "warning",
-  message: "Empty melody block",
-  line: 1,
-}
 
 function parseMetadata(
   lines: {

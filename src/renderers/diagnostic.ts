@@ -1,6 +1,6 @@
 import { getIcon, setIcon } from "obsidian"
 
-import type { Diagnostic } from "../notation/parser"
+import type { Diagnostic } from "../notation/diagnostics"
 
 export default function renderDiagnostic(
   diagnostic: Diagnostic,

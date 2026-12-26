@@ -1,4 +1,4 @@
-import type { Diagnostic } from "./parser"
+import type { Diagnostic } from "./diagnostics"
 import type { Melody } from "./types"
 
 function displayMeasureLength(length: number, denominator: number) {
