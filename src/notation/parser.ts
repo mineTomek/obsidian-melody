@@ -1,7 +1,8 @@
 import type { MelodyPluginSettings } from "../settings"
 import { type Diagnostic, EMPTY_DIAGNOSTIC } from "./diagnostics"
 import Duration from "./duration"
-import type { Melody, MelodyEvent, Pitch } from "./types"
+import Pitch from "./pitch"
+import type { Melody, MelodyEvent } from "./types"
 import { validateMelody } from "./validator"
 
 export type ParseResult = {
@@ -136,12 +137,12 @@ function parseEvent(token: string): MelodyEvent {
 
   return {
     duration,
-    pitch: {
+    pitch: new Pitch(
       // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- Regex guarantees safe type assertion
-      note: note as Pitch["note"],
-      accidental: parseAccidental(accidental),
-      octave: Number(octave),
-    },
+      note as Pitch["note"],
+      parseAccidental(accidental),
+      Number(octave),
+    ),
   }
 }
 
