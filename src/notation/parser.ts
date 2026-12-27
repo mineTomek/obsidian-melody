@@ -1,8 +1,8 @@
 import type { MelodyPluginSettings } from "../settings"
 import { type Diagnostic, EMPTY_DIAGNOSTIC } from "./diagnostics"
 import Duration from "./duration"
-import Pitch from "./pitch"
-import type { Melody, MelodyEvent } from "./types"
+import Pitch, { type Accidental, type Note } from "./pitch"
+import type { Measure, Melody, MelodyEvent } from "./types"
 import { validateMelody } from "./validator"
 
 export type ParseResult = {
@@ -95,7 +95,7 @@ function parseMetadata(
   }
 }
 
-function parseAccidental(accidental: string | undefined): Pitch["accidental"] {
+function parseAccidental(accidental: string | undefined): Accidental {
   switch (accidental) {
     case "#": {
       return 1
@@ -139,7 +139,7 @@ function parseEvent(token: string): MelodyEvent {
     duration,
     pitch: new Pitch(
       // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- Regex guarantees safe type assertion
-      note as Pitch["note"],
+      note as Note,
       parseAccidental(accidental),
       Number(octave),
     ),
@@ -201,7 +201,7 @@ export function parseMelody(
     tempo = parsedTempo
   }
 
-  const measures: Melody["measures"] = []
+  const measures: Measure[] = []
 
   const bodyLines =
     metadataDelimiterIndex === -1
