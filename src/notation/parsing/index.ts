@@ -10,7 +10,7 @@ export type ParseResult = {
   diagnostics: Diagnostic[]
 }
 
-const EVENT_PATTERN = /^(\d+)(\.*)-([A-G](?:#|b)?-?\d+|R)$/
+const EVENT_PATTERN = /^(\d+)(\.*)-(.+)$/
 const PITCH_PATTERN = /^([A-G])(#|b)?(-?\d+)$/
 const METADATA_PATTERN = /^([^:]+):\s*(.+)$/
 
