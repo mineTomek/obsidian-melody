@@ -1,6 +1,6 @@
 import { Plugin } from "obsidian"
 
-import * as parser from "./notation/parser"
+import * as parser from "./notation/parsing"
 import renderBlock from "./renderers/block"
 import {
   DEFAULT_SETTINGS,
