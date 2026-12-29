@@ -1,4 +1,5 @@
-export type Note = "A" | "B" | "C" | "D" | "E" | "F" | "G"
+export type NormalNote = "A" | "B" | "C" | "D" | "E" | "F" | "G"
+export type Note = NormalNote | "H" // ew
 export type Accidental = -1 | 0 | 1
 
 export function parseAccidental(accidental: string | undefined): Accidental {

@@ -11,7 +11,7 @@ export type ParseResult = {
 }
 
 const EVENT_PATTERN = /^(\d+)(\.*)-(.+)$/
-const PITCH_PATTERN = /^([A-G])(#|b)?(-?\d+)$/
+const PITCH_PATTERN = /^([A-GH])(#|b)?(-?\d+)$/
 const METADATA_PATTERN = /^([^:]+):\s*(.+)$/
 
 const METADATA_DELIMITER = "---"
