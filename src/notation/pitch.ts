@@ -7,4 +7,42 @@ export default class Pitch {
     public readonly accidental: Accidental,
     public readonly octave: number,
   ) {}
+
+  /**
+   * Gets a numeric value for the pitch.
+   * 
+   * C4 ends up at 60 so it's MIDI-style.
+   */
+  get value(): number {
+    return 12 * (this.octave + 1) + Pitch.noteValue(this.note) + this.accidental
+  }
+
+  static noteValue(note: Note) {
+    switch (note) {
+      case "C": {
+        return 0
+      }
+      case "D": {
+        return 2
+      }
+      case "E": {
+        return 4
+      }
+      case "F": {
+        return 5
+      }
+
+      case "G": {
+        return 7
+      }
+      case "A": {
+        return 9
+      }
+      case "B": {
+        return 11
+      }
+    }
+
+    throw new Error("The fu?")
+  }
 }
