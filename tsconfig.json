@@ -7,6 +7,9 @@
     "moduleDetection": "force",
     "allowJs": true,
     "types": ["bun"],
+    "paths": {
+      "@/*": ["./src/*"]
+    },
 
     // Bundler mode
     "moduleResolution": "bundler",
