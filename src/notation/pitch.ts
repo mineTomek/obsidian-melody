@@ -45,4 +45,8 @@ export default class Pitch {
 
     throw new Error("The fu?")
   }
+
+  toString(): string {
+    return `${this.note}${this.accidental === 1 ? "#" : this.accidental === -1 ? "b" : ""}${this.octave}`
+  }
 }
