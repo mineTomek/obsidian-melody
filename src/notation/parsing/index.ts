@@ -208,7 +208,7 @@ export function parseMelody(
       ? sourceLines
       : sourceLines.slice(metadataDelimiterIndex + 1)
 
-  if (bodyLines.length === 0) {
+  if (bodyLines.length === 0 && metadataLines.length === 0) {
     diagnostics.push(EMPTY_DIAGNOSTIC)
   }
 
