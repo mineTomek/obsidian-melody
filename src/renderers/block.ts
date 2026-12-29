@@ -1,5 +1,5 @@
-import type { ParseResult } from "../notation/parsing"
-import renderDiagnostic from "./diagnostic"
+import type { ParseResult } from "@/notation/parsing"
+import renderDiagnostic from "@/renderers/diagnostic"
 
 export default function renderBlock(
   result: ParseResult,

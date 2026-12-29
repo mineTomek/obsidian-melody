@@ -1,6 +1,6 @@
 import { type App, PluginSettingTab, Setting } from "obsidian"
 
-import type MelodyPlugin from "./main"
+import type MelodyPlugin from "@/main"
 
 export interface MelodyPluginSettings {
   measureWarnings: boolean

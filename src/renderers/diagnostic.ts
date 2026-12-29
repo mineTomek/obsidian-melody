@@ -1,6 +1,6 @@
-import { getIcon, setIcon } from "obsidian"
+import { setIcon } from "obsidian"
 
-import type { Diagnostic } from "../notation/diagnostics"
+import type { Diagnostic } from "@/notation/diagnostics"
 
 export default function renderDiagnostic(
   diagnostic: Diagnostic,

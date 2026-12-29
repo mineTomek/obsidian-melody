@@ -1,12 +1,12 @@
 import { Plugin } from "obsidian"
 
-import * as parser from "./notation/parsing"
-import renderBlock from "./renderers/block"
+import * as parser from "@/notation/parsing"
+import renderBlock from "@/renderers/block"
 import {
   DEFAULT_SETTINGS,
   type MelodyPluginSettings,
   MelodySettingsTab,
-} from "./settings"
+} from "@/settings"
 
 export default class MelodyPlugin extends Plugin {
   declare settings: MelodyPluginSettings

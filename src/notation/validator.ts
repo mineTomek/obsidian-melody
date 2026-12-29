@@ -1,5 +1,5 @@
-import type { Diagnostic } from "./diagnostics"
-import type { Melody } from "./types"
+import type { Diagnostic } from "@/notation/diagnostics"
+import type { Melody } from "@/notation/types"
 
 function displayMeasureLength(length: number, denominator: number) {
   while (!Number.isInteger(length * denominator)) {

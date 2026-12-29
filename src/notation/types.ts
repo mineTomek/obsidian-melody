@@ -1,5 +1,5 @@
-import type Duration from "./duration"
-import type Pitch from "./pitch"
+import type Duration from "@/notation/duration"
+import type Pitch from "@/notation/pitch"
 
 export type MelodyEvent = {
   duration: Duration

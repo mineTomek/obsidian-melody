@@ -1,9 +1,9 @@
-import type { MelodyPluginSettings } from "../../settings"
-import { type Diagnostic, EMPTY_DIAGNOSTIC } from "../diagnostics"
-import Duration from "../duration"
-import Pitch, { type Accidental, type Note } from "../pitch"
-import type { Measure, Melody, MelodyEvent } from "../types"
-import { validateMelody } from "../validator"
+import { type Diagnostic, EMPTY_DIAGNOSTIC } from "@/notation/diagnostics"
+import Duration from "@/notation/duration"
+import Pitch, { type Accidental, type Note } from "@/notation/pitch"
+import type { Measure, Melody, MelodyEvent } from "@/notation/types"
+import { validateMelody } from "@/notation/validator"
+import type { MelodyPluginSettings } from "@/settings"
 
 export type ParseResult = {
   melody: Melody
