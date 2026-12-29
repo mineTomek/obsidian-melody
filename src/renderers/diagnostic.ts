@@ -1,6 +1,17 @@
-import { setIcon } from "obsidian"
+import { type IconName, setIcon } from "obsidian"
 
-import type { Diagnostic } from "@/notation/diagnostics"
+import type { Diagnostic, Severity } from "@/notation/diagnostics"
+
+function diagnosticIcon(severity: Severity): IconName {
+  switch (severity) {
+    case "error": {
+      return "circle-x"
+    }
+    case "warning": {
+      return "triangle-alert"
+    }
+  }
+}
 
 export default function renderDiagnostic(
   diagnostic: Diagnostic,
@@ -10,10 +21,7 @@ export default function renderDiagnostic(
     { cls: ["diagnostic", diagnostic.severity] },
     (div: HTMLElement) => {
       div.createSpan({}, (span: HTMLElement) => {
-        setIcon(
-          span,
-          diagnostic.severity === "error" ? "circle-x" : "triangle-alert",
-        )
+        setIcon(span, diagnosticIcon(diagnostic.severity))
       })
 
       div.createEl("p", {
