@@ -1,6 +1,20 @@
 export type Note = "A" | "B" | "C" | "D" | "E" | "F" | "G"
 export type Accidental = -1 | 0 | 1
 
+export function parseAccidental(accidental: string | undefined): Accidental {
+  switch (accidental) {
+    case "#": {
+      return 1
+    }
+    case "b": {
+      return -1
+    }
+    default: {
+      return 0
+    }
+  }
+}
+
 export default class Pitch {
   constructor(
     public readonly note: Note,

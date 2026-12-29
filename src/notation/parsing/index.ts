@@ -1,6 +1,6 @@
 import { type Diagnostic, EMPTY_DIAGNOSTIC } from "@/notation/diagnostics"
 import Duration from "@/notation/duration"
-import Pitch, { type Accidental, type Note } from "@/notation/pitch"
+import Pitch, { type Note, parseAccidental } from "@/notation/pitch"
 import type { Measure, Melody, MelodyEvent } from "@/notation/types"
 import { validateMelody } from "@/notation/validator"
 import type { MelodyPluginSettings } from "@/settings"
@@ -92,20 +92,6 @@ function parseMetadata(
     meter,
     tempo,
     diagnostics,
-  }
-}
-
-function parseAccidental(accidental: string | undefined): Accidental {
-  switch (accidental) {
-    case "#": {
-      return 1
-    }
-    case "b": {
-      return -1
-    }
-    default: {
-      return 0
-    }
   }
 }
 
