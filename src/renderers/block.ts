@@ -34,6 +34,7 @@ export default function renderBlock(
 
   el.createDiv({ cls: "diagnostics" }, (diagnostics: HTMLElement) => {
     for (const diagnostic of result.diagnostics.toSorted(
+      // eslint-disable-next-line id-length
       (a, b) => a.line - b.line,
     )) {
       renderDiagnostic(diagnostic, diagnostics)
