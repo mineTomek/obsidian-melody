@@ -14,7 +14,7 @@ async function build() {
     loader: {
       ".json": "copy",
     },
-    // minify: true,
+    minify: true,
     target: "browser",
     format: "cjs",
     external: ["obsidian", "electron", ...builtinModules],
