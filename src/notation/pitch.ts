@@ -10,7 +10,7 @@ export default class Pitch {
 
   /**
    * Gets a numeric value for the pitch.
-   * 
+   *
    * C4 ends up at 60 so it's MIDI-style.
    */
   get value(): number {
