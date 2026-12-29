@@ -9,7 +9,7 @@ export default function renderDiagnostic(
   el.createDiv(
     { cls: ["diagnostic", diagnostic.severity] },
     (div: HTMLElement) => {
-      div.createSpan({}, (span) => {
+      div.createSpan({}, (span: HTMLElement) => {
         setIcon(
           span,
           diagnostic.severity === "error" ? "circle-x" : "triangle-alert",
