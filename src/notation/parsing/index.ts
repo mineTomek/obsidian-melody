@@ -215,7 +215,26 @@ export function parseMelody(
       .split(/\s+/)
       .filter(Boolean)) {
       try {
-        events.push(parseEvent(token))
+        const parsedEvent = parseEvent(token)
+        if (parsedEvent.pitch !== "rest" && parsedEvent.pitch.note === "H") {
+          // TODO: Add multiple random messages?
+          diagnostics.push({
+            severity: "judgment",
+            message: "Germanic notation? In MY melody parser?",
+            line: bodyLine.line,
+          })
+
+          events.push({
+            ...parsedEvent,
+            pitch: new Pitch(
+              "B",
+              parsedEvent.pitch.accidental,
+              parsedEvent.pitch.octave,
+            ),
+          })
+        } else {
+          events.push(parsedEvent)
+        }
       } catch (error) {
         diagnostics.push({
           severity: "error",
