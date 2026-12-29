@@ -1,5 +1,7 @@
+export type Severity = "error" | "warning"
+
 export type Diagnostic = {
-  severity: "error" | "warning"
+  severity: Severity
   message: string
   line: number
   column?: number
