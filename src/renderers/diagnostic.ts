@@ -14,6 +14,8 @@ function diagnosticIcon(severity: Severity): IconName {
       return "scale"
     }
   }
+
+  throw new Error("The fu?")
 }
 
 export default function renderDiagnostic(
