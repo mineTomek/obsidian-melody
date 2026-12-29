@@ -10,6 +10,9 @@ function diagnosticIcon(severity: Severity): IconName {
     case "warning": {
       return "triangle-alert"
     }
+    case "judgment": {
+      return "scale"
+    }
   }
 }
 

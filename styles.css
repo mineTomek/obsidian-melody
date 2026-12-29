@@ -58,3 +58,7 @@ div.cm-lang-melody:hover {
 .melody .diagnostic.error {
   color: var(--text-error);
 }
+
+.melody .diagnostic.judgment {
+  color: var(--color-purple);
+}
