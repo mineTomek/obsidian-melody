@@ -47,7 +47,7 @@ div.cm-lang-melody:hover {
   fill: var(--interactive-accent);
   stroke: var(--background-primary);
   stroke-width: var(--size-2-1);
-  rx: var(--radius-s)
+  rx: var(--radius-s);
 }
 
 /* # Diagnostics */
