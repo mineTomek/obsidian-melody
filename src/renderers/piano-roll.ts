@@ -37,6 +37,24 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
     attr: { style: `height: ${height}px` },
   })
 
+  const svg: SVGElement = container.createSvg("svg", {
+    attr: {
+      viewBox: `0 0 ${width} ${height}`,
+      width,
+      height,
+    },
+  })
+
+  svg.createSvg("rect", {
+    attr: {
+      x: 5,
+      y: 7,
+      width: 320,
+      height: NOTE_HEIGHT,
+      fill: "currentColor",
+    },
+  })
+
   // * Kinda debug
 
   el.createEl("p", { text: `The range:` })
