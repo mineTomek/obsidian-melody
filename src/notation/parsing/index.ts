@@ -1,135 +1,15 @@
 import { type Diagnostic, EMPTY_DIAGNOSTIC } from "@/notation/diagnostics"
-import Duration from "@/notation/duration"
-import Pitch, { type Note, parseAccidental } from "@/notation/pitch"
+import Pitch from "@/notation/pitch"
 import type { Measure, Melody, MelodyEvent } from "@/notation/types"
 import { validateMelody } from "@/notation/validator"
 import type { MelodyPluginSettings } from "@/settings"
 
+import { parseEvent } from "./event"
+import { METADATA_DELIMITER, parseMetadata } from "./metadata"
+
 export type ParseResult = {
   melody: Melody
   diagnostics: Diagnostic[]
-}
-
-const EVENT_PATTERN = /^(\d+)(\.*)-(.+)$/
-const PITCH_PATTERN = /^([A-GH])(#|b)?(-?\d+)$/
-const METADATA_PATTERN = /^([^:]+):\s*(.+)$/
-
-const METADATA_DELIMITER = "---"
-
-function parseMetadata(
-  lines: {
-    text: string
-    line: number
-  }[],
-) {
-  let title: Melody["title"] = undefined
-  let meter: Melody["meter"] = undefined
-  let tempo: Melody["tempo"] = undefined
-
-  const diagnostics: Diagnostic[] = []
-
-  for (const line of lines) {
-    const propertyMatch = METADATA_PATTERN.exec(line.text)
-
-    if (!propertyMatch) {
-      diagnostics.push({
-        severity: "warning",
-        message: `Invalid property definition: ${line.text}`,
-        line: line.line,
-      })
-
-      continue
-    }
-
-    switch (propertyMatch[1]) {
-      case "title": {
-        title = propertyMatch[2]?.trim()
-        break
-      }
-      case "meter": {
-        const meterMatch = /^(\d+)\/(\d+)$/.exec(propertyMatch[2]!)
-
-        if (meterMatch) {
-          meter = {
-            numerator: Number(meterMatch[1]),
-            denominator: Number(meterMatch[2]),
-          }
-        } else {
-          diagnostics.push({
-            severity: "error",
-            message: `Invalid meter definition: ${propertyMatch[2]}`,
-            line: line.line,
-          })
-        }
-
-        break
-      }
-      case "tempo": {
-        const proposedTempo = Number.parseInt(propertyMatch[2]!)
-        if (Number.isSafeInteger(proposedTempo) && proposedTempo >= 1) {
-          tempo = proposedTempo
-        } else {
-          diagnostics.push({
-            severity: "error",
-            message: `Invalid tempo definition: ${propertyMatch[2]}`,
-            line: line.line,
-          })
-        }
-        break
-      }
-      default: {
-        diagnostics.push({
-          severity: "warning",
-          message: `Unknown metadata key "${propertyMatch[1]}" with value "${propertyMatch[2]}"`,
-          line: line.line,
-        })
-      }
-    }
-  }
-
-  return {
-    title,
-    meter,
-    tempo,
-    diagnostics,
-  }
-}
-
-function parseEvent(token: string): MelodyEvent {
-  const match = EVENT_PATTERN.exec(token)
-
-  if (!match) {
-    throw new SyntaxError(`Invalid event: ${token}.`)
-  }
-
-  const [, denominator, dots, pitchText] = match
-
-  const duration = new Duration(Number(denominator), dots?.length ?? 0)
-
-  if (pitchText === "R") {
-    return {
-      duration,
-      pitch: "rest",
-    }
-  }
-
-  const pitchMatch = PITCH_PATTERN.exec(pitchText!)
-
-  if (!pitchMatch) {
-    throw new SyntaxError(`Invalid pitch: ${pitchText}.`)
-  }
-
-  const [, note, accidental, octave] = pitchMatch
-
-  return {
-    duration,
-    pitch: new Pitch(
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- Regex guarantees safe type assertion
-      note as Note,
-      parseAccidental(accidental),
-      Number(octave),
-    ),
-  }
 }
 
 export function parseMelody(
