@@ -69,10 +69,6 @@ div.cm-lang-melody:hover {
   stroke-width: 1.5;
 }
 
-.piano-roll .note {
-  fill: var(--interactive-accent);
-}
-
 /* # Diagnostics */
 
 .melody .diagnostics {
