@@ -3,6 +3,55 @@ import type { Melody } from "@/notation/types"
 const NOTE_HEIGHT = 20
 const WHOLE_NOTE_WIDTH = 320 // TODO: Should be min width
 
+function renderGridLines(
+  melody: Melody,
+  rowCount: number,
+  width: number,
+  height: number,
+  svg: SVGElement,
+) {
+  // * Horizontal pitch lines
+
+  for (let row = 0; row <= rowCount; row++) {
+    svg.createSvg("line", {
+      cls: ["piano-roll", "pitch-line"],
+      attr: {
+        x1: 0,
+        y1: row * NOTE_HEIGHT,
+        x2: width,
+        y2: row * NOTE_HEIGHT,
+      },
+    })
+  }
+
+  // * Vertical measure boundaries
+
+  let measureTime = 0
+
+  const renderMeasureLine = () => {
+    svg.createSvg("line", {
+      cls: ["piano-roll", "measure-line"],
+      attr: {
+        x1: measureTime * WHOLE_NOTE_WIDTH,
+        y1: 0,
+        x2: measureTime * WHOLE_NOTE_WIDTH,
+        y2: height,
+      },
+    })
+  }
+
+  for (const measure of melody.measures) {
+    renderMeasureLine()
+
+    measureTime += measure.events.reduce(
+      (sum, event) => sum + event.duration.value,
+      0,
+    )
+  }
+
+  renderMeasureLine()
+}
+
 export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
   const noteValues = melody.measures.flatMap((measure) =>
     measure.events
@@ -46,6 +95,8 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
       height,
     },
   })
+
+  renderGridLines(melody, rowCount, width, height, svg)
 
   let time = 0
 

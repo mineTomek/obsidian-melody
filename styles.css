@@ -50,6 +50,22 @@ div.cm-lang-melody:hover {
   rx: var(--radius-s);
 }
 
+/* ## Grid Lines */
+
+.piano-roll.pitch-line {
+  stroke: var(--background-modifier-border);
+  stroke-width: 1;
+}
+
+.piano-roll.measure-line {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.piano-roll .note {
+  fill: var(--interactive-accent);
+}
+
 /* # Diagnostics */
 
 .melody .diagnostics {
