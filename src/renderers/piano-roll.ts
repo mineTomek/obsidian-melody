@@ -45,15 +45,27 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
     },
   })
 
-  svg.createSvg("rect", {
-    attr: {
-      x: 5,
-      y: 7,
-      width: 320,
-      height: NOTE_HEIGHT,
-      fill: "currentColor",
-    },
-  })
+  let time = 0
+
+  for (const measure of melody.measures) {
+    for (const event of measure.events) {
+      const duration = event.duration.value
+
+      if (event.pitch !== "rest") {
+        svg.createSvg("rect", {
+          cls: ["piano-roll", "note"],
+          attr: {
+            x: time * WHOLE_NOTE_WIDTH,
+            y: (maxValue - event.pitch.value) * NOTE_HEIGHT,
+            width: duration * WHOLE_NOTE_WIDTH,
+            height: NOTE_HEIGHT,
+          },
+        })
+      }
+
+      time += duration
+    }
+  }
 
   // * Kinda debug
 
