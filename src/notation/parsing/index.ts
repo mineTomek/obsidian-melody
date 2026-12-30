@@ -31,6 +31,8 @@ export function parseMelody(
   let meter: Melody["meter"] = undefined
   let tempo: Melody["tempo"] = undefined
 
+  // TODO: Add a type for { text: string; line: number } for consistent line types
+
   const sourceLines = source
     .split(/\r?\n/)
     .map((text, index) => ({
