@@ -146,4 +146,6 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
   renderGridLines(melody, rowCount, width, height, svg)
 
   renderNotes(melody, maxValue, svg)
+
+  return container
 }
