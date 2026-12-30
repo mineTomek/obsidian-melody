@@ -1,5 +1,6 @@
 import type { ParseResult } from "@/notation/parsing"
 import renderDiagnostic from "@/renderers/diagnostic"
+import renderPianoRoll from "@/renderers/piano-roll"
 
 export default function renderBlock(
   result: ParseResult,
@@ -29,6 +30,8 @@ export default function renderBlock(
       }
     })
   })
+
+  renderPianoRoll(melody, el)
 
   el.createEl("pre", { text: source })
 
