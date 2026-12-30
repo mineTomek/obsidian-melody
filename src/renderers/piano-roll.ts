@@ -52,6 +52,30 @@ function renderGridLines(
   renderMeasureLine()
 }
 
+function renderNotes(melody: Melody, maxValue: number, svg: SVGElement) {
+  let time = 0
+
+  for (const measure of melody.measures) {
+    for (const event of measure.events) {
+      const duration = event.duration.value
+
+      if (event.pitch !== "rest") {
+        svg.createSvg("rect", {
+          cls: ["piano-roll", "note"],
+          attr: {
+            x: time * WHOLE_NOTE_WIDTH,
+            y: (maxValue - event.pitch.value) * NOTE_HEIGHT,
+            width: duration * WHOLE_NOTE_WIDTH,
+            height: NOTE_HEIGHT,
+          },
+        })
+      }
+
+      time += duration
+    }
+  }
+}
+
 export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
   const noteValues = melody.measures.flatMap((measure) =>
     measure.events
@@ -98,25 +122,5 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
 
   renderGridLines(melody, rowCount, width, height, svg)
 
-  let time = 0
-
-  for (const measure of melody.measures) {
-    for (const event of measure.events) {
-      const duration = event.duration.value
-
-      if (event.pitch !== "rest") {
-        svg.createSvg("rect", {
-          cls: ["piano-roll", "note"],
-          attr: {
-            x: time * WHOLE_NOTE_WIDTH,
-            y: (maxValue - event.pitch.value) * NOTE_HEIGHT,
-            width: duration * WHOLE_NOTE_WIDTH,
-            height: NOTE_HEIGHT,
-          },
-        })
-      }
-
-      time += duration
-    }
-  }
+  renderNotes(melody, maxValue, svg)
 }
