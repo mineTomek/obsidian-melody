@@ -14,10 +14,10 @@ export default function renderBlock(
 
   el.addClass("melody")
 
-  el.createDiv({ cls: "header" }, (header: HTMLElement) => {
+  el.createDiv({ cls: "header" }, (header) => {
     header.createEl("span", { cls: "title", text: melody.title })
 
-    header.createDiv({ cls: "metadata" }, (metadata: HTMLElement) => {
+    header.createDiv({ cls: "metadata" }, (metadata) => {
       if (melody.tempo) {
         metadata.createSpan({ cls: "tempo", text: `♩ = ${melody.tempo}` })
       }
@@ -35,7 +35,7 @@ export default function renderBlock(
 
   el.createEl("pre", { text: source })
 
-  el.createDiv({ cls: "diagnostics" }, (diagnostics: HTMLElement) => {
+  el.createDiv({ cls: "diagnostics" }, (diagnostics) => {
     for (const diagnostic of result.diagnostics.toSorted(
       // eslint-disable-next-line id-length
       (a, b) => a.line - b.line,

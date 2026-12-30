@@ -22,16 +22,13 @@ export default function renderDiagnostic(
   diagnostic: Diagnostic,
   el: HTMLElement,
 ) {
-  el.createDiv(
-    { cls: ["diagnostic", diagnostic.severity] },
-    (div: HTMLElement) => {
-      div.createSpan({}, (span: HTMLElement) => {
-        setIcon(span, diagnosticIcon(diagnostic.severity))
-      })
+  el.createDiv({ cls: ["diagnostic", diagnostic.severity] }, (div) => {
+    div.createSpan({}, (span) => {
+      setIcon(span, diagnosticIcon(diagnostic.severity))
+    })
 
-      div.createEl("p", {
-        text: `Line ${diagnostic.line}: ${diagnostic.message}`,
-      })
-    },
-  )
+    div.createEl("p", {
+      text: `Line ${diagnostic.line}: ${diagnostic.message}`,
+    })
+  })
 }
