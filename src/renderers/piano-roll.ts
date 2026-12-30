@@ -32,11 +32,13 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
   const width = totalDuration * WHOLE_NOTE_WIDTH
   const height = rowCount * NOTE_HEIGHT
 
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- idfk Obsidian's API is so weird
   const container: HTMLElement = el.createDiv({
     cls: "piano-roll",
     attr: { style: `height: ${height}px` },
   })
 
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- idfk Obsidian's API is so weird
   const svg: SVGElement = container.createSvg("svg", {
     attr: {
       viewBox: `0 0 ${width} ${height}`,
