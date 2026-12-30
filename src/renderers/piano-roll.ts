@@ -119,14 +119,4 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
       time += duration
     }
   }
-
-  // * Kinda debug
-
-  el.createEl("p", { text: `The range:` })
-  el.createEl("ul", {}, (ul: HTMLElement) => {
-    ul.createEl("li", { text: `Min: ${minValue}` })
-    ul.createEl("li", { text: `Max: ${maxValue}` })
-  })
-  el.createEl("p", { text: `Note range: ${rowCount}` })
-  el.createEl("p", { text: `Total height: ${height}` })
 }
