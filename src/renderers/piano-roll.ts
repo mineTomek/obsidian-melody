@@ -1,3 +1,5 @@
+/* eslint-disable id-length -- We're using too many x and y */
+
 import type { Melody } from "@/notation/types"
 
 const NOTE_HEIGHT = 20
