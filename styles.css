@@ -50,6 +50,12 @@ div.cm-lang-melody:hover {
   rx: var(--radius-s);
 }
 
+/* ## Black Keys */
+
+.piano-roll.black-key-row {
+  fill: var(--background-secondary);
+}
+
 /* ## Grid Lines */
 
 .piano-roll.pitch-line {

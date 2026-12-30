@@ -3,6 +3,25 @@ import type { Melody } from "@/notation/types"
 const NOTE_HEIGHT = 20
 const WHOLE_NOTE_WIDTH = 320 // TODO: Should be min width
 
+const BLACK_KEYS = new Set([1, 3, 6, 8, 10])
+
+function renderBlackKeys(rowCount: number, maxValue: number, width: number, svg: SVGSVGElement) {
+    for (let row = 0; row < rowCount; row++) {
+        const pitch = maxValue - row
+        if (!BLACK_KEYS.has(((pitch % 12) + 12) % 12)) continue
+
+        svg.createSvg("rect", {
+            cls: ["piano-roll", "black-key-row"],
+            attr: {
+                x: 0,
+                y: row * NOTE_HEIGHT,
+                width,
+                height: NOTE_HEIGHT,
+            },
+        })
+    }
+}
+
 function renderGridLines(
   melody: Melody,
   rowCount: number,
@@ -117,6 +136,8 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
       height,
     },
   })
+
+  renderBlackKeys(rowCount, maxValue, width, svg)
 
   renderGridLines(melody, rowCount, width, height, svg)
 
