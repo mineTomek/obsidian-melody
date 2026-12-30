@@ -33,6 +33,23 @@ div.cm-lang-melody:hover {
   }
 }
 
+/* # Piano Roll */
+
+.piano-roll {
+  overflow-x: auto;
+}
+
+.piano-roll svg {
+  display: block;
+}
+
+.piano-roll.note {
+  fill: var(--interactive-accent);
+  stroke: var(--background-primary);
+  stroke-width: var(--size-2-1);
+  rx: var(--radius-s)
+}
+
 /* # Diagnostics */
 
 .melody .diagnostics {
