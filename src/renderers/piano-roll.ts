@@ -32,17 +32,10 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
   const width = totalDuration * WHOLE_NOTE_WIDTH
   const height = rowCount * NOTE_HEIGHT
 
-  el.createDiv(
-    {
-      cls: "piano-roll",
-      attr: { style: `height: ${height}px` },
-    },
-    (div: HTMLElement) => {
-      div.createEl("p", { text: "This is where the notes will be" })
-
-      // div.createSvg
-    },
-  )
+  const container: HTMLElement = el.createDiv({
+    cls: "piano-roll",
+    attr: { style: `height: ${height}px` },
+  })
 
   // * Kinda debug
 
