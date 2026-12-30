@@ -51,6 +51,10 @@ div.cm-lang-melody:hover {
   rx: var(--radius-s);
 }
 
+.piano-roll.has-error-diagnostics {
+  opacity: 0.7;
+}
+
 /* ## Black Keys */
 
 .piano-roll.black-key-row {

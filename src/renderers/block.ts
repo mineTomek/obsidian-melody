@@ -31,7 +31,14 @@ export default function renderBlock(
     })
   })
 
-  renderPianoRoll(melody, el)
+  const pianoRoll = renderPianoRoll(melody, el)
+
+  // Rendered successfully
+  if (pianoRoll) {
+    if (result.diagnostics.some(diagnostic => diagnostic.severity === "error")) {
+      pianoRoll.addClass("has-error-diagnostics")
+    }
+  }
 
   el.createEl("pre", { text: source })
 
