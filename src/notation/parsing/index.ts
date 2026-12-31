@@ -130,9 +130,7 @@ export function parseMelody(
       diagnostics.push(...metadata.diagnostics)
     }
 
-    title = metadata.title
-    meter = metadata.meter
-    tempo = metadata.tempo
+    ;({ title, meter, tempo } = metadata)
   }
 
   const bodyLines =
