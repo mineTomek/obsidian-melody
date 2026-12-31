@@ -41,8 +41,6 @@ export function parseMelody(
   let meter: Meter | undefined = undefined
   let tempo: Tempo | undefined = undefined
 
-  // TODO: Add a type for { text: string; line: number } for consistent line types
-
   source = removeBlockComments(source)
 
   const sourceLines = source
