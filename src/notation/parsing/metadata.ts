@@ -1,9 +1,55 @@
 import type { Diagnostic } from "../diagnostics"
-import type { Melody } from "../types"
+import type { Melody, Meter } from "../types"
 
 const METADATA_PATTERN = /^([^:]+):\s*(.+)$/
 
 export const METADATA_DELIMITER = "---"
+
+function parseMeter(
+  value: string,
+  diagnostics: Diagnostic[],
+  line: { text: string; line: number },
+) {
+  const meterMatch = /^(\d+)\/(\d+)$/.exec(value)
+
+  let meter: Meter | undefined = undefined
+
+  if (meterMatch) {
+    meter = {
+      numerator: Number(meterMatch[1]),
+      denominator: Number(meterMatch[2]),
+    }
+  } else {
+    diagnostics.push({
+      severity: "error",
+      message: `Invalid meter definition: ${value}`,
+      line: line.line,
+    })
+  }
+  return meter
+}
+
+function parseTempo(
+  value: string,
+  diagnostics: Diagnostic[],
+  line: { text: string; line: number },
+) {
+  const proposedTempo = Number.parseInt(value)
+
+  let tempo: number | undefined = undefined
+
+  if (Number.isSafeInteger(proposedTempo) && proposedTempo >= 1) {
+    tempo = proposedTempo
+  } else {
+    diagnostics.push({
+      severity: "error",
+      message: `Invalid tempo definition: ${value}`,
+      line: line.line,
+    })
+  }
+
+  return tempo
+}
 
 export function parseMetadata(
   lines: {
@@ -26,7 +72,6 @@ export function parseMetadata(
         message: `Invalid property definition: ${line.text}`,
         line: line.line,
       })
-
       continue
     }
 
@@ -36,34 +81,11 @@ export function parseMetadata(
         break
       }
       case "meter": {
-        const meterMatch = /^(\d+)\/(\d+)$/.exec(propertyMatch[2]!)
-
-        if (meterMatch) {
-          meter = {
-            numerator: Number(meterMatch[1]),
-            denominator: Number(meterMatch[2]),
-          }
-        } else {
-          diagnostics.push({
-            severity: "error",
-            message: `Invalid meter definition: ${propertyMatch[2]}`,
-            line: line.line,
-          })
-        }
-
+        meter = parseMeter(propertyMatch[2]!, diagnostics, line)
         break
       }
       case "tempo": {
-        const proposedTempo = Number.parseInt(propertyMatch[2]!)
-        if (Number.isSafeInteger(proposedTempo) && proposedTempo >= 1) {
-          tempo = proposedTempo
-        } else {
-          diagnostics.push({
-            severity: "error",
-            message: `Invalid tempo definition: ${propertyMatch[2]}`,
-            line: line.line,
-          })
-        }
+        tempo = parseTempo(propertyMatch[2]!, diagnostics, line)
         break
       }
       default: {
@@ -76,10 +98,5 @@ export function parseMetadata(
     }
   }
 
-  return {
-    title,
-    meter,
-    tempo,
-    diagnostics,
-  }
+  return { title, meter, tempo, diagnostics }
 }

@@ -35,7 +35,9 @@ export default function renderBlock(
 
   // Rendered successfully
   if (pianoRoll) {
-    if (result.diagnostics.some(diagnostic => diagnostic.severity === "error")) {
+    if (
+      result.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    ) {
       pianoRoll.addClass("has-error-diagnostics")
     }
   }
