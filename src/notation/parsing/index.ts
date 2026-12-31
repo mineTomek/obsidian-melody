@@ -64,20 +64,13 @@ export function parseMelody(
   if (metadataDelimiterIndex !== -1) {
     const metadata = parseMetadata(metadataLines)
 
-    const {
-      title: parsedTitle,
-      meter: parsedMeter,
-      tempo: parsedTempo,
-      diagnostics: metadataDiagnostics,
-    } = metadata
-
-    if (metadataDiagnostics.length > 0) {
-      diagnostics.push(...metadataDiagnostics)
+    if (metadata.diagnostics.length > 0) {
+      diagnostics.push(...metadata.diagnostics)
     }
 
-    title = parsedTitle
-    meter = parsedMeter
-    tempo = parsedTempo
+    title = metadata.title
+    meter = metadata.meter
+    tempo = metadata.tempo
   }
 
   const measures: Measure[] = []
