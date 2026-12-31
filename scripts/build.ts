@@ -9,7 +9,7 @@ async function build() {
   console.log(`${Bun.color("blue", "ansi")} Building plugin...`)
 
   const result = await Bun.build({
-    entrypoints: ["src/main.ts", "styles.css", "manifest.json"],
+    entrypoints: ["src/main.ts", "src/styles.css", "manifest.json"],
     outdir: "dist",
     loader: {
       ".json": "copy",
