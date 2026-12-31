@@ -12,6 +12,8 @@ export type ParseResult = {
   diagnostics: Diagnostic[]
 }
 
+export type Line = { text: string; line: number }
+
 function removeBlockComments(source: string): string {
   return source.replace(
     /\/\*[\s\S]*?\*\//g,
@@ -44,7 +46,7 @@ export function parseMelody(
 
   const sourceLines = source
     .split(/\r?\n/)
-    .map((text, index) => ({
+    .map((text, index): Line => ({
       text: text.trim(),
       line: index + 1,
     }))

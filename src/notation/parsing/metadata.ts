@@ -1,15 +1,12 @@
 import type { Diagnostic } from "../diagnostics"
 import type { Melody, Meter } from "../types"
+import type { Line } from "@/notation/parsing"
 
 const METADATA_PATTERN = /^([^:]+):\s*(.+)$/
 
 export const METADATA_DELIMITER = "---"
 
-function parseMeter(
-  value: string,
-  diagnostics: Diagnostic[],
-  line: { text: string; line: number },
-) {
+function parseMeter(value: string, diagnostics: Diagnostic[], line: Line) {
   const meterMatch = /^(\d+)\/(\d+)$/.exec(value)
 
   let meter: Meter | undefined = undefined
@@ -29,11 +26,7 @@ function parseMeter(
   return meter
 }
 
-function parseTempo(
-  value: string,
-  diagnostics: Diagnostic[],
-  line: { text: string; line: number },
-) {
+function parseTempo(value: string, diagnostics: Diagnostic[], line: Line) {
   const proposedTempo = Number.parseInt(value)
 
   let tempo: number | undefined = undefined
@@ -51,12 +44,7 @@ function parseTempo(
   return tempo
 }
 
-export function parseMetadata(
-  lines: {
-    text: string
-    line: number
-  }[],
-) {
+export function parseMetadata(lines: Line[]) {
   let title: Melody["title"] = undefined
   let meter: Melody["meter"] = undefined
   let tempo: Melody["tempo"] = undefined
