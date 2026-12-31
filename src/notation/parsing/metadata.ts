@@ -1,6 +1,6 @@
 import type { Diagnostic } from "@/notation/diagnostics"
 import type { Line } from "@/notation/parsing"
-import type { Melody, Meter } from "@/notation/types"
+import type { Melody, Meter, Tempo, Title } from "@/notation/types"
 
 const METADATA_PATTERN = /^([^:]+):\s*(.+)$/
 
@@ -45,9 +45,9 @@ function parseTempo(value: string, diagnostics: Diagnostic[], line: Line) {
 }
 
 export function parseMetadata(lines: Line[]) {
-  let title: Melody["title"] = undefined
-  let meter: Melody["meter"] = undefined
-  let tempo: Melody["tempo"] = undefined
+  let title: Title | undefined = undefined
+  let meter: Meter | undefined = undefined
+  let tempo: Tempo | undefined = undefined
 
   const diagnostics: Diagnostic[] = []
 

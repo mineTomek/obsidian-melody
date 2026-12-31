@@ -6,10 +6,14 @@ export type MelodyEvent = {
   pitch: Pitch | "rest"
 }
 
+export type Title = string
+
 export type Meter = {
   numerator: number
   denominator: number
 }
+
+export type Tempo = number
 
 export type Measure = {
   events: MelodyEvent[]
@@ -19,8 +23,8 @@ export type Measure = {
 }
 
 export type Melody = {
-  title?: string
+  title?: Title
   meter?: Meter
-  tempo?: number
+  tempo?: Tempo
   measures: Measure[]
 }

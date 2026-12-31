@@ -1,6 +1,13 @@
 import { type Diagnostic, EMPTY_DIAGNOSTIC } from "@/notation/diagnostics"
 import Pitch from "@/notation/pitch"
-import type { Measure, Melody, MelodyEvent } from "@/notation/types"
+import type {
+  Measure,
+  Melody,
+  MelodyEvent,
+  Meter,
+  Tempo,
+  Title,
+} from "@/notation/types"
 import { validateMelody } from "@/notation/validator"
 import type { MelodyPluginSettings } from "@/settings"
 
@@ -36,9 +43,9 @@ export function parseMelody(
 
   const diagnostics: Diagnostic[] = []
 
-  let title: Melody["title"] = undefined
-  let meter: Melody["meter"] = undefined
-  let tempo: Melody["tempo"] = undefined
+  let title: Title | undefined = undefined
+  let meter: Meter | undefined = undefined
+  let tempo: Tempo | undefined = undefined
 
   // TODO: Add a type for { text: string; line: number } for consistent line types
 
