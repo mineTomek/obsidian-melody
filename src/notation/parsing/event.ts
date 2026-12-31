@@ -1,6 +1,6 @@
-import Duration from "../duration"
-import Pitch, { type Note, parseAccidental } from "../pitch"
-import type { MelodyEvent } from "../types"
+import Duration from "@/notation/duration"
+import Pitch, { type Note, parseAccidental } from "@/notation/pitch"
+import type { MelodyEvent } from "@/notation/types"
 
 const EVENT_PATTERN = /^(\d+)(\.*)-(.+)$/
 const PITCH_PATTERN = /^([A-GH])(#|b)?(-?\d+)$/
