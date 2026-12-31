@@ -4,6 +4,8 @@ An [Obsidian](https://obsidian.md) plugin that lets you write musical melodies u
 
 The goal is to make it easy to document musical ideas without needing a full music notation editor or embedding images from external applications.
 
+![Melody displaying a piano roll inside an Obsidian note](./assets/showcase.png)
+
 > [!WARNING]
 > Work in progress. The plugin is still in early development. Features are incomplete, and the notation syntax may change
 
@@ -41,6 +43,8 @@ tempo: 100
 4-D4 4-D4 2-C4
 ```
 ````
+
+![Piano roll rendering of the Twinkle, Twinkle, Little Star notation example](./assets/example-preview.png)
 
 The optional metadata section is separated from the melody by `---`. When not encoding any metadata, do not place the divider.
 
