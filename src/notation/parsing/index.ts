@@ -27,61 +27,9 @@ function removeBlockComments(source: string): string {
   )
 }
 
-export function parseMelody(
-  source: string,
-  settings: MelodyPluginSettings,
-): ParseResult {
-  if (!source.trim()) {
-    return { melody: { measures: [] }, diagnostics: [EMPTY_DIAGNOSTIC] }
-  }
-
-  const diagnostics: Diagnostic[] = []
-
-  let title: Title | undefined = undefined
-  let meter: Meter | undefined = undefined
-  let tempo: Tempo | undefined = undefined
-
-  source = removeBlockComments(source)
-
-  const sourceLines = source
-    .split(/\r?\n/)
-    .map((text, index): Line => ({
-      text: text.trim(),
-      line: index + 1,
-    }))
-    .filter((line) => line.text)
-
-  const metadataDelimiterIndex = sourceLines.findIndex(
-    (line) => line.text === METADATA_DELIMITER,
-  )
-
-  const metadataLines =
-    metadataDelimiterIndex === -1
-      ? []
-      : sourceLines.slice(0, metadataDelimiterIndex)
-
-  if (metadataDelimiterIndex !== -1) {
-    const metadata = parseMetadata(metadataLines)
-
-    if (metadata.diagnostics.length > 0) {
-      diagnostics.push(...metadata.diagnostics)
-    }
-
-    title = metadata.title
-    meter = metadata.meter
-    tempo = metadata.tempo
-  }
-
+function iterateBodyLines(bodyLines: Line[]) {
   const measures: Measure[] = []
-
-  const bodyLines =
-    metadataDelimiterIndex === -1
-      ? sourceLines
-      : sourceLines.slice(metadataDelimiterIndex + 1)
-
-  if (bodyLines.length === 0 && metadataLines.length === 0) {
-    diagnostics.push(EMPTY_DIAGNOSTIC)
-  }
+  const diagnostics: Diagnostic[] = []
 
   for (const bodyLine of bodyLines) {
     const line = bodyLine.text
@@ -135,6 +83,70 @@ export function parseMelody(
       line: bodyLine.line,
     })
   }
+
+  return {
+    measures,
+    bodyDiagnostics: diagnostics,
+  }
+}
+
+export function parseMelody(
+  source: string,
+  settings: MelodyPluginSettings,
+): ParseResult {
+  if (!source.trim()) {
+    return { melody: { measures: [] }, diagnostics: [EMPTY_DIAGNOSTIC] }
+  }
+
+  const diagnostics: Diagnostic[] = []
+
+  let title: Title | undefined = undefined
+  let meter: Meter | undefined = undefined
+  let tempo: Tempo | undefined = undefined
+
+  source = removeBlockComments(source)
+
+  const sourceLines = source
+    .split(/\r?\n/)
+    .map((text, index): Line => ({
+      text: text.trim(),
+      line: index + 1,
+    }))
+    .filter((line) => line.text)
+
+  const metadataDelimiterIndex = sourceLines.findIndex(
+    (line) => line.text === METADATA_DELIMITER,
+  )
+
+  const metadataLines =
+    metadataDelimiterIndex === -1
+      ? []
+      : sourceLines.slice(0, metadataDelimiterIndex)
+
+  if (metadataDelimiterIndex !== -1) {
+    const metadata = parseMetadata(metadataLines)
+
+    if (metadata.diagnostics.length > 0) {
+      diagnostics.push(...metadata.diagnostics)
+    }
+
+    title = metadata.title
+    meter = metadata.meter
+    tempo = metadata.tempo
+  }
+
+  const bodyLines =
+    metadataDelimiterIndex === -1
+      ? sourceLines
+      : sourceLines.slice(metadataDelimiterIndex + 1)
+
+  if (bodyLines.length === 0 && metadataLines.length === 0) {
+    diagnostics.push(EMPTY_DIAGNOSTIC)
+  }
+
+  const { measures, bodyDiagnostics } = iterateBodyLines(bodyLines)
+
+  diagnostics.push(...bodyDiagnostics)
 
   if (measures.length === 0) {
     diagnostics.push(EMPTY_DIAGNOSTIC)
