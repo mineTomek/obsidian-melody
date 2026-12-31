@@ -22,9 +22,8 @@ export type ParseResult = {
 export type Line = { text: string; line: number }
 
 function removeBlockComments(source: string): string {
-  return source.replace(
-    /\/\*[\s\S]*?\*\//g,
-    match => match.replace(/[^\r\n]/g, "")
+  return source.replace(/\/\*[\s\S]*?\*\//g, (match) =>
+    match.replace(/[^\r\n]/g, ""),
   )
 }
 
@@ -33,12 +32,7 @@ export function parseMelody(
   settings: MelodyPluginSettings,
 ): ParseResult {
   if (!source.trim()) {
-    return {
-      melody: {
-        measures: [],
-      },
-      diagnostics: [EMPTY_DIAGNOSTIC],
-    }
+    return { melody: { measures: [] }, diagnostics: [EMPTY_DIAGNOSTIC] }
   }
 
   const diagnostics: Diagnostic[] = []
