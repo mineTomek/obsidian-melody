@@ -29,6 +29,7 @@ The goal is to make it easy to document musical ideas without needing a full mus
 
 Melodies are written inside fenced code blocks using the `melody` language identifier.
 
+````md
 ```melody
 title: Twinkle, Twinkle, Little Star
 meter: 4/4
@@ -39,6 +40,7 @@ tempo: 100
 4-F4 4-F4 4-E4 4-E4
 4-D4 4-D4 2-C4
 ```
+````
 
 The optional metadata section is separated from the melody by `---`. When not encoding any metadata, do not place the divider.
 
