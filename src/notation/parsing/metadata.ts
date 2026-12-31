@@ -1,6 +1,6 @@
 import type { Diagnostic } from "@/notation/diagnostics"
 import type { Line } from "@/notation/parsing"
-import type { Melody, Meter, Tempo, Title } from "@/notation/types"
+import type { Meter, Tempo, Title } from "@/notation/types"
 
 const METADATA_PATTERN = /^([^:]+):\s*(.+)$/
 
