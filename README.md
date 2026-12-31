@@ -45,7 +45,7 @@ tempo: 100
 ````
 
 ![Piano roll rendering of the Twinkle, Twinkle, Little Star notation example](./assets/example-preview-dark.png#gh-dark-mode-only)
-![Piano roll rendering of the Twinkle, Twinkle, Little Star notation example](./assets/example-preview-dark.png#gh-light-mode-only)
+![Piano roll rendering of the Twinkle, Twinkle, Little Star notation example](./assets/example-preview-light.png#gh-light-mode-only)
 
 The optional metadata section is separated from the melody by `---`. When not encoding any metadata, do not place the divider.
 
