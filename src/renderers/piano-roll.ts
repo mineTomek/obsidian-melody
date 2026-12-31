@@ -111,7 +111,7 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
 
   if (noteValues.length === 0) {
     el.createEl("p", { cls: "piano-roll", text: "No notes to display." })
-    return
+    return undefined
   }
 
   const minValue = Math.min(...noteValues)
