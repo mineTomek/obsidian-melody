@@ -12,6 +12,13 @@ export type ParseResult = {
   diagnostics: Diagnostic[]
 }
 
+function removeBlockComments(source: string): string {
+  return source.replace(
+    /\/\*[\s\S]*?\*\//g,
+    match => match.replace(/[^\r\n]/g, "")
+  )
+}
+
 export function parseMelody(
   source: string,
   settings: MelodyPluginSettings,
@@ -32,6 +39,8 @@ export function parseMelody(
   let tempo: Melody["tempo"] = undefined
 
   // TODO: Add a type for { text: string; line: number } for consistent line types
+
+  source = removeBlockComments(source)
 
   const sourceLines = source
     .split(/\r?\n/)
