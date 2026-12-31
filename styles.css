@@ -52,7 +52,7 @@ div.cm-lang-melody:hover {
 }
 
 .piano-roll.has-error-diagnostics {
-  opacity: 0.7;
+  opacity: 0.5;
 }
 
 /* ## Black Keys */
