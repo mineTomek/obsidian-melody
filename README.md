@@ -110,7 +110,7 @@ You can also manually place the built files in an Obsidian vault’s `.obsidian/
 
 Melody is an experimental project under active development. It is not ~yet~ intended as a stable replacement for dedicated music notation software.
 
-It has also not been published in Obsidian's community plugin directory just yet as it has not reached _The V1 State™_, so to use it, you have to build it yourself as described in the Development section (there's no actual releases yet).
+It has also not been published in Obsidian's community plugin directory just yet as it has not reached _The V1 State™_, so to use it, you can download the latest release from the GitHub releases page and follow the instructions on there, or build it yourself as described in the Development section.
 
 ## License
 
