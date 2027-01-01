@@ -50,7 +50,7 @@ function renderGridLines(
     })
   }
 
-  // * Vertical measure boundaries
+  // * Vertical measure and beat boundaries
 
   let measureTime = 0
 
@@ -69,10 +69,20 @@ function renderGridLines(
   for (const measure of melody.measures) {
     renderVerticalLine(measureTime, "measure")
 
-    measureTime += measure.events.reduce(
+    const measureLength = measure.events.reduce(
       (sum, event) => sum + event.duration.value,
       0,
     )
+
+    if (melody.meter !== undefined) {
+      const beatLength = measureLength / melody.meter.numerator
+
+      for (let beat = 1; beat < melody.meter.numerator; beat++) {
+        renderVerticalLine(measureTime + beat * beatLength, "beat")
+      }
+    }
+
+    measureTime += measureLength
   }
 
   renderVerticalLine(measureTime, "measure")

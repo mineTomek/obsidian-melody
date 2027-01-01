@@ -73,6 +73,11 @@ div.cm-lang-melody:hover {
   stroke-width: 1.5;
 }
 
+.piano-roll.beat-line {
+  stroke: var(--text-faint);
+  stroke-width: 0.5;
+}
+
 /* # Diagnostics */
 
 .melody .diagnostics {
