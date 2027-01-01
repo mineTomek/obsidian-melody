@@ -22,11 +22,6 @@ export default class MelodyPlugin extends Plugin {
     this.addSettingTab(new MelodySettingsTab(this.app, this))
   }
 
-  /**
-   * Loads the saved settings, filling in a default for every value that
-   * has not been saved yet.
-   * Sourced from the Obsidian sample plugin template.
-   */
   async loadSettings() {
     this.settings = {
       ...DEFAULT_SETTINGS,
@@ -35,10 +30,6 @@ export default class MelodyPlugin extends Plugin {
     }
   }
 
-  /**
-   * Saves the current settings to the plugin's `data.json`.
-   * Sourced from the Obsidian sample plugin template.
-   */
   async saveSettings() {
     await this.saveData(this.settings)
   }
