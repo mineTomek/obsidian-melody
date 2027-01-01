@@ -55,11 +55,11 @@ For example:
 
 | Notation | Meaning                     |
 | -------- | --------------------------- |
-| 4-C4     | Quarter note, middle C      |
-| 8-F#4    | Eighth note, F-sharp        |
-| 4.-Bb3   | Dotted quarter note, B-flat |
-| 2-R      | Half-note rest              |
-| 4-H      | **NO**                      |
+| `4-C4`   | Quarter note, middle C      |
+| `8-F#4`  | Eighth note, F-sharp        |
+| `4.-Bb3` | Dotted quarter note, B-flat |
+| `2-R`    | Half-note rest              |
+| _4-H_    | **NO**                      |
 
 Durations are expressed as subdivisions of a whole note: 1 for a whole note, 2 for a half note, 4 for a quarter note, and so on.
 A trailing dot increases the duration by half.
