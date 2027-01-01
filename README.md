@@ -1,5 +1,7 @@
 # Melody
 
+[![CI](https://github.com/mineTomek/obsidian-melody/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mineTomek/obsidian-melody/actions/workflows/ci.yml)
+
 An [Obsidian](https://obsidian.md) plugin that lets you write musical melodies using a simple, text-based notation and visualize them directly in your notes.
 
 The goal is to make it easy to document musical ideas without needing a full music notation editor or embedding images from external applications.
