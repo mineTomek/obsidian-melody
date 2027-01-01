@@ -2,22 +2,31 @@
 
 import type { Melody } from "@/notation/types"
 
+type PianoRollLayout = {
+  melody: Melody
+  minValue: number
+  maxValue: number
+  rowCount: number
+  width: number
+  height: number
+  noteHeight: number
+  wholeNoteWidth: number
+  svgContainer: SVGElement
+}
+
 const NOTE_HEIGHT = 20
 const WHOLE_NOTE_WIDTH = 320 // TODO: Should be min width
 
 const BLACK_KEYS = new Set([1, 3, 6, 8, 10])
 
-function renderBlackKeys(
-  rowCount: number,
-  maxValue: number,
-  width: number,
-  svg: SVGSVGElement,
-) {
+function renderBlackKeys(layout: PianoRollLayout) {
+  const { maxValue, rowCount, width, svgContainer } = layout
+
   for (let row = 0; row < rowCount; row++) {
     const pitch = maxValue - row
     if (!BLACK_KEYS.has(((pitch % 12) + 12) % 12)) continue
 
-    svg.createSvg("rect", {
+    svgContainer.createSvg("rect", {
       cls: ["piano-roll", "black-key-row"],
       attr: {
         x: 0,
@@ -29,17 +38,12 @@ function renderBlackKeys(
   }
 }
 
-function renderGridLines(
-  melody: Melody,
-  rowCount: number,
-  width: number,
-  height: number,
-  svg: SVGElement,
-) {
+function renderGridLines(layout: PianoRollLayout) {
+  const { melody, rowCount, width, height, svgContainer } = layout
   // * Horizontal pitch lines
 
   for (let row = 0; row <= rowCount; row++) {
-    svg.createSvg("line", {
+    svgContainer.createSvg("line", {
       cls: ["piano-roll", "pitch-line"],
       attr: {
         x1: 0,
@@ -55,7 +59,7 @@ function renderGridLines(
   let measureTime = 0
 
   const renderVerticalLine = (time: number, type: "measure" | "beat") => {
-    svg.createSvg("line", {
+    svgContainer.createSvg("line", {
       cls: ["piano-roll", `${type}-line`],
       attr: {
         x1: time * WHOLE_NOTE_WIDTH,
@@ -88,7 +92,9 @@ function renderGridLines(
   renderVerticalLine(measureTime, "measure")
 }
 
-function renderNotes(melody: Melody, maxValue: number, svg: SVGElement) {
+function renderNotes(layout: PianoRollLayout) {
+  const { melody, maxValue, svgContainer } = layout
+
   let time = 0
 
   for (const measure of melody.measures) {
@@ -96,7 +102,7 @@ function renderNotes(melody: Melody, maxValue: number, svg: SVGElement) {
       const duration = event.duration.value
 
       if (event.pitch !== "rest") {
-        svg.createSvg("rect", {
+        svgContainer.createSvg("rect", {
           cls: ["piano-roll", "note"],
           attr: {
             x: time * WHOLE_NOTE_WIDTH,
@@ -143,7 +149,7 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
 
   const container = el.createDiv({ cls: "piano-roll" })
 
-  const svg = container.createSvg("svg", {
+  const svgContainer = container.createSvg("svg", {
     attr: {
       viewBox: `0 0 ${width} ${height}`,
       width,
@@ -151,11 +157,23 @@ export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
     },
   })
 
-  renderBlackKeys(rowCount, maxValue, width, svg)
+  const layout: PianoRollLayout = {
+    melody,
+    minValue,
+    maxValue,
+    rowCount,
+    width,
+    height,
+    noteHeight: NOTE_HEIGHT,
+    wholeNoteWidth: WHOLE_NOTE_WIDTH,
+    svgContainer,
+  }
 
-  renderGridLines(melody, rowCount, width, height, svg)
+  renderBlackKeys(layout)
 
-  renderNotes(melody, maxValue, svg)
+  renderGridLines(layout)
+
+  renderNotes(layout)
 
   return container
 }
