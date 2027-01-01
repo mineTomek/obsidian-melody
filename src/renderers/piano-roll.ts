@@ -38,8 +38,24 @@ function renderBlackKeys(layout: PianoRollLayout) {
   }
 }
 
+function renderVerticalLine(
+  layout: PianoRollLayout,
+  time: number,
+  type: "measure" | "beat",
+) {
+  layout.svgContainer.createSvg("line", {
+    cls: ["piano-roll", `${type}-line`],
+    attr: {
+      x1: time * WHOLE_NOTE_WIDTH,
+      y1: 0,
+      x2: time * WHOLE_NOTE_WIDTH,
+      y2: layout.height,
+    },
+  })
+}
+
 function renderGridLines(layout: PianoRollLayout) {
-  const { melody, rowCount, width, height, svgContainer } = layout
+  const { melody, rowCount, width, svgContainer } = layout
   // * Horizontal pitch lines
 
   for (let row = 0; row <= rowCount; row++) {
@@ -58,20 +74,8 @@ function renderGridLines(layout: PianoRollLayout) {
 
   let measureTime = 0
 
-  const renderVerticalLine = (time: number, type: "measure" | "beat") => {
-    svgContainer.createSvg("line", {
-      cls: ["piano-roll", `${type}-line`],
-      attr: {
-        x1: time * WHOLE_NOTE_WIDTH,
-        y1: 0,
-        x2: time * WHOLE_NOTE_WIDTH,
-        y2: height,
-      },
-    })
-  }
-
   for (const measure of melody.measures) {
-    renderVerticalLine(measureTime, "measure")
+    renderVerticalLine(layout, measureTime, "measure")
 
     const measureLength = measure.events.reduce(
       (sum, event) => sum + event.duration.value,
@@ -82,14 +86,14 @@ function renderGridLines(layout: PianoRollLayout) {
       const beatLength = measureLength / melody.meter.numerator
 
       for (let beat = 1; beat < melody.meter.numerator; beat++) {
-        renderVerticalLine(measureTime + beat * beatLength, "beat")
+        renderVerticalLine(layout, measureTime + beat * beatLength, "beat")
       }
     }
 
     measureTime += measureLength
   }
 
-  renderVerticalLine(measureTime, "measure")
+  renderVerticalLine(layout, measureTime, "measure")
 }
 
 function renderNotes(layout: PianoRollLayout) {
