@@ -42,8 +42,6 @@ export default function renderBlock(
     }
   }
 
-  el.createEl("pre", { text: source })
-
   el.createDiv({ cls: "diagnostics" }, (diagnostics) => {
     for (const diagnostic of result.diagnostics.toSorted(
       // eslint-disable-next-line id-length
