@@ -54,20 +54,20 @@ function renderGridLines(
 
   let measureTime = 0
 
-  const renderMeasureLine = () => {
+  const renderVerticalLine = (time: number, type: "measure" | "beat") => {
     svg.createSvg("line", {
-      cls: ["piano-roll", "measure-line"],
+      cls: ["piano-roll", `${type}-line`],
       attr: {
-        x1: measureTime * WHOLE_NOTE_WIDTH,
+        x1: time * WHOLE_NOTE_WIDTH,
         y1: 0,
-        x2: measureTime * WHOLE_NOTE_WIDTH,
+        x2: time * WHOLE_NOTE_WIDTH,
         y2: height,
       },
     })
   }
 
   for (const measure of melody.measures) {
-    renderMeasureLine()
+    renderVerticalLine(measureTime, "measure")
 
     measureTime += measure.events.reduce(
       (sum, event) => sum + event.duration.value,
@@ -75,7 +75,7 @@ function renderGridLines(
     )
   }
 
-  renderMeasureLine()
+  renderVerticalLine(measureTime, "measure")
 }
 
 function renderNotes(melody: Melody, maxValue: number, svg: SVGElement) {
