@@ -70,11 +70,8 @@ function iterateBodyLines(bodyLines: Line[]) {
           events.push(parsedEvent)
         }
       } catch (error) {
-        diagnostics.push({
-          severity: "error",
-          message: error instanceof Error ? error.message : String(error),
-          line: bodyLine.line,
-        })
+        const message = error instanceof Error ? error.message : String(error)
+        diagnostics.push({ severity: "error", message, line: bodyLine.line })
       }
     }
 
