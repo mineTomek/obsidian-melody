@@ -27,6 +27,7 @@ function removeBlockComments(source: string): string {
   )
 }
 
+// eslint-disable-next-line max-lines-per-function -- This function is honestly fine enough :3
 function iterateBodyLines(bodyLines: Line[]) {
   const measures: Measure[] = []
   const diagnostics: Diagnostic[] = []
@@ -90,6 +91,7 @@ function iterateBodyLines(bodyLines: Line[]) {
   }
 }
 
+// eslint-disable-next-line max-lines-per-function -- This function is too streamlined as a chain of events to break down without making unreadable
 export function parseMelody(
   source: string,
   settings: MelodyPluginSettings,

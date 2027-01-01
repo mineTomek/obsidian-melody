@@ -122,6 +122,7 @@ function renderNotes(layout: PianoRollLayout) {
   }
 }
 
+// eslint-disable-next-line max-lines-per-function -- This is difficult to break down further without making it unreadable
 export default function renderPianoRoll(melody: Melody, el: HTMLElement) {
   const noteValues = melody.measures.flatMap((measure) =>
     measure.events
